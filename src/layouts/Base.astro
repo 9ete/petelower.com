@@ -13,6 +13,42 @@ const { title, description, ogImage = '/seattle_skyline.jpeg' } = Astro.props
 
 const skyline = await getImage({ src: skylineJpeg, format: 'webp' })
 const canonicalURL = new URL(Astro.url.pathname, Astro.site)
+
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Pete Lower',
+  alternateName: '9ete',
+  jobTitle: 'Senior Software Engineer',
+  url: Astro.site?.href ?? 'https://petelower.com',
+  email: 'mailto:pete@petelower.com',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Seattle',
+    addressRegion: 'WA',
+    addressCountry: 'US',
+  },
+  knowsAbout: [
+    'PHP',
+    'Laravel',
+    'WordPress',
+    'WooCommerce',
+    'Multi-tenant SaaS architecture',
+    'SAML 2.0 / OIDC SSO',
+    'REST APIs',
+    'CI/CD',
+    'AWS ECS',
+    'Web accessibility',
+    'Technical SEO',
+    'Web performance',
+  ],
+  sameAs: [
+    'https://github.com/9ete',
+    'https://www.linkedin.com/in/9ete',
+    'https://kadillacblack.com',
+    'https://lowermedia.net',
+  ],
+}
 ---
 
 <html lang="en" style={`--bg-image: url('${skyline.src}')`}>
@@ -21,18 +57,26 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site)
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content="Pete Lower" />
+    <meta name="robots" content="index, follow" />
     <link rel="canonical" href={canonicalURL} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#1f7a52" />
+    <meta property="og:site_name" content="Pete Lower" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:image" content={new URL(ogImage, Astro.site)} />
+    <meta property="og:image:alt" content="Pete Lower — Senior Software Engineer" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={new URL(ogImage, Astro.site)} />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
     {import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN && (
       <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={`{"token":"${import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN}"}`}></script>
     )}
