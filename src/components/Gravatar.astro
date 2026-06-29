@@ -29,4 +29,25 @@ const src = `https://www.gravatar.com/avatar/${hash}?s=200&d=identicon`
     height: 100px;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .gravatar {
+    animation: rollIn 1.4s cubic-bezier(0.16, 0.84, 0.32, 1) both;
+  }
+
+  @keyframes rollIn {
+    0% {
+      transform: translateX(120vw) rotate(0deg);
+    }
+    70% {
+      transform: translateX(-12px) rotate(-1080deg);
+    }
+    85% {
+      transform: translateX(8px) rotate(-1052deg);
+    }
+    100% {
+      transform: translateX(0) rotate(-1080deg);
+    }
+  }
+}
 </style>
