@@ -1,0 +1,11 @@
+{
+  "name": "Pete Lower",
+  "short_name": "9ete",
+  "icons": [
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "theme_color": "#1f7a52",
+  "background_color": "#1f7a52",
+  "display": "browser"
+}
